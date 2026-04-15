@@ -1,0 +1,46 @@
+--7
+CREATE TABLE Alunos (
+Id INT IDENTITY (1,1) PRIMARY KEY NOT NULL,
+Nome VARCHAR (255)NULL,
+Idade INT NULL,
+Cidade VARCHAR (255) NULL,
+
+)
+--8
+INSERT INTO Alunos (Nome,Idade,Cidade)VALUES
+('Carlos',18,'Caxias Do Sul');
+SELECT
+*
+FROM Alunos
+--9
+SELECT
+*
+FROM Alunos WHERE Idade >=18
+--TABELA 2
+CREATE TABLE Clientes (
+IdClientes INT PRIMARY KEY IDENTITY NOT NULL,
+Nome VARCHAR (255)
+)
+CREATE TABLE Pedidos (
+IdPedidos INT PRIMARY KEY IDENTITY NOT NULL,
+IdClientes INT,
+Valorp INT ,
+FOREIGN KEY (IdClientes) REFERENCES Clientes(IdClientes)
+)
+INSERT INTO Clientes (Nome)VALUES
+('Carlos');
+INSERT INTO Pedidos (IdClientes, Valorp )VALUES
+(1,2070)
+DROP TABLE Pedidos
+--10
+SELECT
+C.Nome,
+P.Valorp
+FROM Clientes C
+INNER JOIN Pedidos P ON C.IdClientes = P.IdClientes;
+
+
+--12
+UPDATE Alunos
+SET Cidade ='Porto-Alegre'
+WHERE  Nome =  'Carlos'
